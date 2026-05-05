@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scrap Seller Intake &amp; CRM Automation — Zapier + HubSpot + Gmail</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: #fafafa;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+        .subtitle { color: #666; font-size: 16px; margin-bottom: 32px; }
+        .meta { 
+            background: #fff; 
+            border: 1px solid #e0e0e0; 
+            border-radius: 8px; 
+            padding: 20px; 
+            margin-bottom: 32px;
+            font-size: 14px;
+        }
+        .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .meta-item strong { display: block; color: #333; margin-bottom: 2px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .meta-item span { color: #555; }
+        h2 { font-size: 20px; font-weight: 600; margin: 32px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #1a1a1a; }
+        .problem-box {
+            background: #fff;
+            border-left: 4px solid #1a1a1a;
+            padding: 20px;
+            margin-bottom: 24px;
+            border-radius: 0 8px 8px 0;
+        }
+        .problem-box h3 { font-size: 16px; margin-bottom: 8px; }
+        .flow-diagram {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 24px;
+            margin: 24px 0;
+            text-align: center;
+        }
+        .flow-step {
+            display: inline-block;
+            background: #1a1a1a;
+            color: #fff;
+            padding: 10px 18px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            margin: 4px;
+        }
+        .flow-arrow {
+            display: inline-block;
+            color: #666;
+            font-size: 20px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .screenshot-box {
+            background: #f0f0f0;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+            padding: 40px;
+            text-align: center;
+            margin: 20px 0;
+            color: #888;
+        }
+        .screenshot-box img { max-width: 100%; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .caption { font-size: 13px; color: #666; margin-top: 8px; font-style: italic; }
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin: 24px 0;
+        }
+        .result-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        .result-card .number { font-size: 32px; font-weight: 700; color: #1a1a1a; }
+        .result-card .label { font-size: 13px; color: #666; margin-top: 4px; }
+        .code-block {
+            background: #1a1a1a;
+            color: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'SF Mono', Monaco, monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+        .highlight { background: #ffffcc; padding: 2px 4px; }
+        footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid #e0e0e0; font-size: 13px; color: #888; }
+        a { color: #1a1a1a; text-decoration: underline; }
+        @media (max-width: 600px) {
+            .meta-grid { grid-template-columns: 1fr; }
+            .results-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Scrap Seller Intake &amp; CRM Automation</h1>
+    <p class="subtitle">End‑to‑end lead triage for a B2B scrap metal marketplace — Zapier, HubSpot, Gmail, and (mock) AI</p>
+
+    <div class="meta">
+        <div class="meta-grid">
+            <div class="meta-item">
+                <strong>Built</strong>
+                <span>May 2026</span>
+            </div>
+            <div class="meta-item">
+                <strong>Stack</strong>
+                <span>Zapier (Webhooks, Filter), HubSpot CRM, Google Forms, Gmail, Slack</span>
+            </div>
+            <div class="meta-item">
+                <strong>Trigger</strong>
+                <span>Google Form submission (“Sell Your Scrap” enquiry)</span>
+            </div>
+            <div class="meta-item">
+                <strong>Output</strong>
+                <span>Scored, prioritized deal in HubSpot + personalized email to seller + Slack alert for hot leads</span>
+            </div>
+        </div>
+    </div>
+
+    <h2>The Problem</h2>
+    <div class="problem-box">
+        <h3>Manual scrap‑seller intake loses time, data, and deals.</h3>
+        <p>A scrap metal marketplace receives seller enquiries through forms, emails, and calls. Each enquiry contains valuable but messy data (scrap type, volume, location). Manually entering these into a CRM, scoring them, and drafting replies steals hours from sales reps. Hot leads (like “500 tons of copper”) can go unnoticed, and data hygiene suffers — hurting pipeline visibility and investor readiness.</p>
+    </div>
+
+    <h2>The Solution</h2>
+    <p>A single Google Form feeds a fully automated Zapier pipeline that enriches, structures, and routes every seller enquiry — without any manual steps. The flow ends with a personalised email to the seller and an instant alert for high‑priority deals.</p>
+
+    <div class="flow-diagram">
+        <span class="flow-step">Google Form</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Webhook (AI mock)</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">HubSpot Contact</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">HubSpot Deal</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Gmail to Seller</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-step">Slack Alert (High Priority)</span>
+        <br><br>
+        <span style="font-size: 12px; color: #666;">Trigger → Enrich → CRM → Personalise → Notify</span>
+    </div>
+
+    <h2>How It Works (Step by Step)</h2>
+
+    <p><strong>Step 1 — Capture &amp; Simulate AI:</strong> A seller fills out a Google Form with company name, location, scrap type, volume, and email. On submit, Zapier sends the raw data to a mock AI webhook endpoint (ready for a real LLM). The webhook returns structured enrichment: <em>scrap_type, estimated_volume, lead_score, priority, notes</em>.</p>
+
+    <div class="screenshot-box">
+        <img src="assets/webhook-config.png" alt="Zapier webhook POST configuration with JSON payload">
+        <p class="caption">Webhook step sends form fields to AI mock; response carries scoring and structured attributes</p>
+    </div>
+
+    <p><strong>Step 2 — CRM Hygiene:</strong> Zapier creates or updates a HubSpot Contact using the seller’s email. Then it creates a HubSpot Deal, populating custom properties — <em>Scrap Type, Estimated Volume, Lead Score, Priority</em> — and associates the contact. Clean, structured data flows automatically.</p>
+
+    <div class="screenshot-box">
+        <img src="assets/hubspot-deal-create.png" alt="HubSpot Create Deal action with custom properties mapped">
+        <p class="caption">HubSpot Deal creation — custom properties mapped from webhook response, contact linked via email</p>
+    </div>
+
+    <div class="screenshot-box">
+        <img src="assets/hubspot-deal-live.png" alt="HubSpot deal record showing custom properties scrap_type, estimated_volume, lead_score, priority">
+        <p class="caption">Live HubSpot deal — custom properties populated automatically by the Zapier workflow</p>
+    </div>
+
+    <p><strong>Step 3 — Personalised Outreach:</strong> An automated Gmail message is sent to the seller, referencing their company, scrap type, and volume. The email uses dynamic form fields, so each reply feels human and immediate.</p>
+
+    <div class="screenshot-box">
+        <img src="assets/gmail-outreach.png" alt="Personalised email sent to seller">
+        <p class="caption">Gmail step — dynamic subject and body using form data, sent seconds after submission</p>
+    </div>
+
+    <p><strong>Step 4 — Intelligent Alerting (Optional):</strong> A Zapier filter checks if the enriched Priority field equals "High". If yes, a Slack message is posted to the sales team’s urgent channel, summarising the scrap type, volume, and a direct link to the HubSpot deal (or the deal's Record ID). Low‑priority leads are silently logged for later review.</p>
+
+    <div class="screenshot-box">
+        <img src="assets/slack-alert.png" alt="Slack notification for high-priority scrap seller">
+        <p class="caption">Slack alert — only hot leads (priority High / score ≥7) ping the sales channel</p>
+    </div>
+
+    <h2>Results</h2>
+    <div class="results-grid">
+        <div class="result-card">
+            <div class="number">&lt;15 sec</div>
+            <div class="label">End‑to‑end processing time</div>
+        </div>
+        <div class="result-card">
+            <div class="number">0</div>
+            <div class="label">Manual data entry per lead</div>
+        </div>
+        <div class="result-card">
+            <div class="number">100%</div>
+            <div class="label">Structured deal records</div>
+        </div>
+        <div class="result-card">
+            <div class="number">Instant</div>
+            <div class="label">Hot‑lead notification</div>
+        </div>
+    </div>
+
+    <h2>What This Project Taught Me</h2>
+    <ul style="margin-left: 20px; margin-bottom: 24px;">
+        <li><strong>CRM automation:</strong> Designing Zapier flows that keep HubSpot clean — structured properties, contact associations, and deduplication‑ready logic.</li>
+        <li><strong>Data hygiene for fundraising:</strong> Every field (scrap type, volume, score) is captured in a standardised way, making pipeline reporting investor‑ready.</li>
+        <li><strong>Personalised outreach at scale:</strong> Using dynamic templates and AI enrichment to draft human‑sounding replies that adapt to the enquiry.</li>
+        <li><strong>Conditional filtering:</strong> Using a string match ("High") on the enriched Priority field ensures only truly hot leads break through, reducing noise and preserving sales focus.</li>
+        <li><strong>Tool‑chain integration:</strong> Connecting Google Forms, mock AI webhook, HubSpot, Gmail, and Slack in a single, reliable automation — proving adaptability to any tech stack.</li>
+    </ul>
+
+    <h2>The Full Zapier Canvas</h2>
+    <div class="screenshot-box">
+        <img src="assets/zapier-canvas.png" alt="Complete Zapier scenario showing all steps">
+        <p class="caption">Full Zapier workflow — Google Forms trigger, Webhook (AI), Create/Update Contact, Create Deal, Send Email, Filter, Slack message</p>
+    </div>
+
+    <h2>Real World Value</h2>
+    <p>This automation mirrors a real seller‑intake pipeline for a scrap metal marketplace, but the pattern is universal — any B2B lead that requires enrichment, scoring, CRM structuring, and instant follow‑up. It directly addresses the pain points of data hygiene, manual admin, and slow response times. Even with a mock AI endpoint, the architecture proves you can drop in a live Claude/GPT model at any time. For a startup preparing for fund‑raising, clean, automated deal records are not a luxury — they’re due‑diligence ready.</p>
+
+    <footer>
+        <p>Built by Shubham Piya • <a href="https://github.com/Shubham300k/scrap-seller-intake-automation" target="_blank">View on GitHub</a> • Demonstrating Zapier, HubSpot CRM integration, and intelligent lead automation</p>
+    </footer>
+
+</body>
+</html>
